@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10051e">
+<title>Un pequeño universo para ti ❤️</title>
+<style>
+:root{--pink:#ff4fc8;--hot:#ff79df;--gold:#ffd98b;--ink:#10051e}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#090412;color:#fff;font-family:Georgia,"Times New Roman",serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 43%,#35104b 0,#170925 38%,#090412 78%);min-height:100svh}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.nebula{position:absolute;width:75vw;height:75vw;max-width:700px;max-height:700px;border-radius:50%;filter:blur(55px);opacity:.22;background:radial-gradient(circle,#c52caa,transparent 65%);animation:drift 14s ease-in-out infinite alternate}
+.nebula.n2{right:-25%;top:40%;background:radial-gradient(circle,#5034d7,transparent 65%);animation-delay:-5s}
+@keyframes drift{to{transform:translate(12vw,-7vh) scale(1.15)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px #ffb9ef;animation:twinkle 2s ease-in-out infinite alternate;pointer-events:auto;touch-action:none;cursor:grab}
+@keyframes twinkle{to{opacity:.25;transform:scale(.55)}}
+main{position:relative;z-index:1;width:min(100%,620px);margin:auto;padding:28px 18px 42px;text-align:center}
+.eyebrow{font:600 11px/1.6 system-ui,sans-serif;letter-spacing:.34em;color:#f8c8ec;text-transform:uppercase;margin-top:10px}
+h1{font-size:clamp(38px,10vw,64px);line-height:.98;margin:16px 0 8px;color:#ffe1fa;text-shadow:0 0 12px #ff4fc8,0 0 34px #bd36d7;font-weight:700}
+.subtitle{font-size:clamp(18px,5vw,25px);font-style:italic;color:#ffe2f5;margin:12px 0 20px}
+.intro{font:13px/1.5 system-ui,sans-serif;color:#d9c5e8}
+.scene{position:relative;height:420px;max-height:112vw;min-height:340px;margin:8px auto 8px;display:grid;place-items:center}
+.orbit{position:absolute;width:min(88vw,450px);height:min(88vw,450px);max-height:100%;border-radius:50%;border:1px solid #ff77df55;box-shadow:0 0 28px #e72cba33,inset 0 0 28px #b52bc333;animation:spin 22s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #f9a8ef66;border-radius:50%;inset:12%;transform:rotateX(68deg)}
+.orbit:after{inset:22%;transform:rotateX(68deg) rotate(60deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.galaxy-canvas{position:absolute;width:min(100vw,500px);height:min(58vw,290px);max-height:75%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-9deg);pointer-events:none;filter:drop-shadow(0 0 12px #c44dff88)}
+.heart-wrap{position:relative;width:min(68vw,330px);height:min(68vw,330px);max-height:90%;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 0 18px #ff39bf)}
+.heart-wrap svg{width:100%;height:100%;overflow:visible;animation:heartbeat 1.7s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}12%{transform:scale(1.045)}23%{transform:scale(1)}36%{transform:scale(1.025)}}
+.heart-glow{position:absolute;inset:18%;border-radius:50%;background:#ff3bbd55;filter:blur(28px);pointer-events:none}
+.heart-hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font:12px system-ui;color:#ffe3f7;background:#2a1038c9;border:1px solid #e86adf66;padding:9px 14px;border-radius:30px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}
+button{border:1px solid #ff8cdd99;color:#fff;background:linear-gradient(135deg,#6c1c75,#32134e);border-radius:999px;padding:12px 17px;font:600 13px system-ui;box-shadow:0 0 18px #d735b533;cursor:pointer}
+button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(135deg,#ff77d7,#a82c9d);color:#260a2b;border:0}
+.note{margin:24px auto 18px;padding:20px 18px;border:1px solid #e77cdb66;border-radius:22px;background:#1b0d2cbb;box-shadow:0 0 28px #a52a9c22}
+.note h2{font-size:25px;color:#ffd7f3;margin:0 0 10px}
+.note p{font-size:17px;line-height:1.55;color:#f7e9f4;margin:0}
+.small{font:12px/1.5 system-ui;color:#c9b5d2;margin-top:10px}
+.orna{display:flex;justify-content:space-around;align-items:center;gap:18px;margin:22px auto}
+.bubble{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 35% 30%,#ffb4e9,#a72d9d 55%,#321040);border:2px solid #ffd5f4;box-shadow:0 0 25px #ff4fc8aa;cursor:pointer;animation:float 3s ease-in-out infinite}
+.bubble:nth-child(2){animation-delay:-1s}
+.bubble:nth-child(3){animation-delay:-2s}
+@keyframes float{50%{transform:translateY(-10px) rotate(5deg)}}
+footer{font-size:clamp(25px,7vw,39px);font-style:italic;color:#ffd7f4;text-shadow:0 0 15px #ff4fc8;margin:26px 0 8px}
+.modal{position:fixed;inset:0;z-index:10;background:#08020deF;display:none;place-items:center;padding:22px}
+.modal.show{display:grid}
+.panel{width:min(100%,430px);border:1px solid #ff8ce4;border-radius:24px;background:linear-gradient(145deg,#321044,#12091f);padding:27px 22px;box-shadow:0 0 50px #e73bbd55;text-align:center}
+.panel h2{color:#ffd6f3;font-size:29px;margin:0 0 12px}
+.panel p{font-size:18px;line-height:1.55}
+.close{margin-top:12px}
+.music{position:fixed;right:13px;bottom:14px;z-index:5;border-radius:50%;width:48px;height:48px;padding:0;font-size:20px;background:#30113fdd}
+.hintline{font:11px system-ui;color:#bda9c9;margin:12px auto}
+@media(min-width:600px){main{padding-top:40px}.scene{height:460px}}
+</style>
+</head>
+<body>
+<div id="sky"><div class="nebula"></div><div class="nebula n2"></div></div>
+<main>
+  <div class="eyebrow">Un nuevo año · un deseo para ti</div>
+  <h1>Mi casualidad<br>más bonita</h1>
+  <div class="subtitle">Para Angie, mi colocha ✨</div>
+  <div class="intro">Hay un pequeño universo que preparé para ti...</div>
+
+  <section class="scene" aria-label="Corazón con nuestra fotografía">
+    <div class="orbit"></div><canvas class="galaxy-canvas" id="galaxyCanvas" aria-hidden="true"></canvas>
+    <div class="heart-wrap" id="heart" role="button" tabindex="0" aria-label="Tocar el corazón">
+      <div class="heart-glow"></div>
+      <svg viewBox="0 0 300 280" role="img" aria-label="Nuestra foto dentro de un corazón">
+        <defs>
+          <clipPath id="heartClip"><path d="M150 263 C125 238 18 158 18 86 C18 8 112 -8 150 58 C188 -8 282 8 282 86 C282 158 175 238 150 263Z"/></clipPath>
+          <linearGradient id="edge" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffd7fa"/><stop offset=".45" stop-color="#ff40c7"/><stop offset="1" stop-color="#9d5bff"/></linearGradient>
+        </defs>
+        <image href="IMG-20261228-WA0132.jpg" x="0" y="0" width="300" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#heartClip)"/>
+        <path d="M150 263 C125 238 18 158 18 86 C18 8 112 -8 150 58 C188 -8 282 8 282 86 C282 158 175 238 150 263Z" fill="none" stroke="url(#edge)" stroke-width="7"/>
+      </svg>
+      <div class="heart-hint">Toca nuestro corazón ❤️</div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="primary" id="letterBtn">💌 Abrir mi mensaje</button>
+    <button id="giftBtn">🎁 Abrir sorpresa</button>
+  </div>
+
+  <section class="note">
+    <h2>Un deseo para nosotros</h2>
+    <p>Que este nuevo año nos regale más abrazos, más risas, nuevos recuerdos y muchos motivos para seguir eligiéndonos.</p>
+    <div class="small">Arrastra las estrellitas que encuentres por el cielo ✨</div>
+  </section>
+
+  <div class="orna">
+    <div class="bubble" id="memory" title="Un recuerdo">🎀</div>
+    <div class="bubble" id="starButton" title="Un deseo">⭐</div>
+    <div class="bubble" id="kiss" title="Un beso">💋</div>
+  </div>
+  <div class="small">Toca los adornos para descubrir pequeños mensajes.</div>
+  <footer>¡Feliz Año Nuevo! ✨</footer>
+  <div class="small">Gracias por ser parte de mi vida. ❤️</div>
+</main>
+
+<button class="music" id="music" aria-label="Activar música" title="Música">♫</button>
+
+<div class="modal" id="modal">
+  <div class="panel">
+    <h2 id="modalTitle">Para ti ❤️</h2>
+    <p id="modalText"></p>
+    <button class="primary close" id="close">Seguir explorando ✨</button>
+  </div>
+</div>
+
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<65;i++){
+ const s=document.createElement('div');s.className='star';
+ s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';
+ s.style.animationDelay=(-Math.random()*3)+'s';s.style.width=s.style.height=(1+Math.random()*3)+'px';
+ sky.appendChild(s);
+ let drag=false,ox=0,oy=0;
+ s.addEventListener('pointerdown',e=>{drag=true;ox=e.clientX-s.offsetLeft;oy=e.clientY-s.offsetTop;s.setPointerCapture(e.pointerId)});
+ s.addEventListener('pointermove',e=>{if(drag){s.style.left=(e.clientX-ox)+'px';s.style.top=(e.clientY-oy)+'px'}});
+ s.addEventListener('pointerup',()=>drag=false);
+}
+const modal=document.getElementById('modal');
+function show(title,msg){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=msg;modal.classList.add('show')}
+document.getElementById('close').onclick=()=>modal.classList.remove('show');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+function heartAction(){startMusic();show('Mi lugar favorito ❤️','De todos los lugares del universo, mi favorito siempre será estar contigo. Gracias por cada abrazo y por hacer tan bonitos los momentos sencillos.')}
+document.getElementById('heart').addEventListener('click',heartAction);
+document.getElementById('heart').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();heartAction()}});
+document.getElementById('letterBtn').onclick=()=>{startMusic();show('Una pequeña promesa 💌','No sé qué sorpresas traerá este año, pero deseo que esté lleno de alegría para ti. Quiero seguir guardando recuerdos bonitos a tu lado. ¡Te quiero muchísimo!')};
+document.getElementById('giftBtn').onclick=()=>{startMusic();show('¡Una sorpresa para ti! 🎁','Si pudiera pedir un deseo para este año, sería que nunca nos falten razones para sonreír juntos. ❤️')};
+document.getElementById('memory').onclick=()=>show('Un recuerdo que guardo 🎀','A veces los momentos más especiales son los más sencillos. Esta fotografía siempre será uno de mis favoritos.');
+document.getElementById('starButton').onclick=()=>show('Mi deseo ⭐','Que tus días estén llenos de luz, que tus sueños se acerquen y que nunca olvides lo especial que eres.');
+document.getElementById('kiss').onclick=()=>show('Un beso para ti 💋','Te mando un beso enorme y un abrazo de esos que hacen que todo se sienta bien. ❤️');
+
+
+// Galaxia espiral real: brazos de polvo estelar que orbitan alrededor de un núcleo luminoso.
+(function(){
+ const canvas=document.getElementById('galaxyCanvas');
+ if(!canvas)return;
+ const ctx=canvas.getContext('2d');
+ let w=0,h=0,dpr=1,angle=0,particles=[];
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){
+   const r=canvas.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2);
+   w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   particles=Array.from({length:1250},()=>{
+     const arm=Math.floor(Math.random()*4);
+     const radius=Math.pow(Math.random(),.68)*.48;
+     return {arm,r:radius,spread:rand(-.25,.25),size:rand(.35,1.65),phase:rand(0,Math.PI*2),speed:rand(.7,1.3),hue:Math.random()};
+   });
+ }
+ function draw(){
+   ctx.clearRect(0,0,w,h);
+   const cx=w/2,cy=h/2,rx=w*.47,ry=h*.43;
+   // Halo difuso y núcleo blanco-rosado.
+   let halo=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(rx,ry)*.62);
+   halo.addColorStop(0,'rgba(255,225,255,.30)');
+   halo.addColorStop(.12,'rgba(255,87,218,.18)');
+   halo.addColorStop(.48,'rgba(137,68,255,.09)');
+   halo.addColorStop(1,'rgba(90,55,190,0)');
+   ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
+   // Brazos espirales formados por miles de puntos.
+   for(const p of particles){
+     const a=p.arm*Math.PI/2 + p.r*13.5 + angle*p.speed + p.spread;
+     const radius=p.r;
+     const x=cx+Math.cos(a)*radius*rx;
+     const y=cy+Math.sin(a)*radius*ry;
+     const shimmer=.45+.55*(.5+.5*Math.sin(p.phase+angle*2));
+     const color=p.hue<.48?`rgba(255,111,224,${shimmer*.78})`:p.hue<.78?`rgba(164,125,255,${shimmer*.72})`:`rgba(190,224,255,${shimmer*.62})`;
+     ctx.fillStyle=color;
+     ctx.beginPath();ctx.arc(x,y,p.size*(.65+shimmer*.5),0,Math.PI*2);ctx.fill();
+     if(p.size>1.35&&shimmer>.8){
+       ctx.strokeStyle=`rgba(255,206,250,${shimmer*.32})`;ctx.lineWidth=.55;
+       ctx.beginPath();ctx.moveTo(x-2.5,y);ctx.lineTo(x+2.5,y);ctx.moveTo(x,y-2.5);ctx.lineTo(x,y+2.5);ctx.stroke();
+     }
+   }
+   // Anillos de gas tenue que dan profundidad a la galaxia.
+   for(let ring=0;ring<5;ring++){
+     ctx.beginPath();ctx.ellipse(cx,cy,rx*(.13+ring*.085),ry*(.12+ring*.078),-.16,0,Math.PI*2);
+     ctx.strokeStyle=`rgba(${ring%2?183:255},${ring%2?110:105},${ring%2?255:220},${.045+ring*.012})`;
+     ctx.lineWidth=1.2;ctx.stroke();
+   }
+   const core=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(rx,ry)*.19);
+   core.addColorStop(0,'rgba(255,255,255,.98)');
+   core.addColorStop(.12,'rgba(255,226,255,.94)');
+   core.addColorStop(.34,'rgba(255,111,226,.48)');
+   core.addColorStop(1,'rgba(190,70,255,0)');
+   ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,cy,Math.min(rx,ry)*.19,0,Math.PI*2);ctx.fill();
+   angle+=.0028;
+   requestAnimationFrame(draw);
+ }
+ resize();window.addEventListener('resize',resize,{passive:true});requestAnimationFrame(draw);
+})();
+
+// Canción elegida: archivo MP3 que debe estar junto a index.html en GitHub.
+const song = new Audio("Tú y Yo (Original)(MP3_160K).mp3");
+song.preload = "auto";
+song.loop = true;
+song.volume = 0.78;
+
+const musicButton = document.getElementById("music");
+
+async function startMusic(){
+  try {
+    await song.play();
+    musicButton.textContent = "♫";
+    musicButton.setAttribute("aria-label","Pausar música");
+    musicButton.title = "Pausar música";
+  } catch (error) {
+    musicButton.textContent = "▶";
+    musicButton.setAttribute("aria-label","Reproducir música");
+    musicButton.title = "Toca para reproducir la canción";
+  }
+}
+
+musicButton.onclick = async () => {
+  if (song.paused) {
+    await startMusic();
+  } else {
+    song.pause();
+    musicButton.textContent = "♪";
+    musicButton.setAttribute("aria-label","Reproducir música");
+    musicButton.title = "Reproducir música";
+  }
+};
+</script>
+</body>
+</html>
